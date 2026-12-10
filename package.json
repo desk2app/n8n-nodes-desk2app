@@ -1,0 +1,20 @@
+{
+  "name": "n8n-nodes-desk2app",
+  "version": "0.1.0",
+  "description": "n8n node for desk2app: push notifications to your iPhone and Face ID approvals from any workflow.",
+  "keywords": ["n8n-community-node-package", "desk2app", "push notifications", "iphone", "approval", "face id", "human in the loop"],
+  "license": "MIT",
+  "homepage": "https://desk2app.com/integrations/n8n",
+  "author": { "name": "DIGEO", "email": "info@digeo.nl" },
+  "repository": { "type": "git", "url": "git+https://github.com/desk2app/n8n-nodes-desk2app.git" },
+  "main": "index.js",
+  "scripts": { "build": "tsc && cp nodes/Desk2App/desk2app.svg dist/nodes/Desk2App/ && cp nodes/Desk2App/Desk2App.node.json dist/nodes/Desk2App/", "prepublishOnly": "npm run build" },
+  "files": ["dist"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": ["dist/credentials/Desk2AppApi.credentials.js"],
+    "nodes": ["dist/nodes/Desk2App/Desk2App.node.js"]
+  },
+  "devDependencies": { "n8n-workflow": "*", "typescript": "~5.6.0" },
+  "peerDependencies": { "n8n-workflow": "*" }
+}

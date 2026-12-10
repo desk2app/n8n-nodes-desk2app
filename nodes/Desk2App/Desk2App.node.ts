@@ -1,0 +1,188 @@
+import type { INodeType, INodeTypeDescription } from 'n8n-workflow';
+
+export class Desk2App implements INodeType {
+	description: INodeTypeDescription = {
+		displayName: 'desk2app',
+		name: 'desk2App',
+		icon: 'file:desk2app.svg',
+		group: ['output'],
+		version: 1,
+		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
+		description: 'Send push notifications to your iPhone and ask for Face ID approvals',
+		defaults: { name: 'desk2app' },
+		inputs: ['main'],
+		outputs: ['main'],
+		usableAsTool: true,
+		credentials: [{ name: 'desk2AppApi', required: true }],
+		requestDefaults: {
+			baseURL: '={{$credentials.baseUrl}}',
+			headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+		},
+		properties: [
+			{
+				displayName: 'Resource',
+				name: 'resource',
+				type: 'options',
+				noDataExpression: true,
+				options: [
+					{ name: 'Notification', value: 'notification' },
+					{ name: 'Approval', value: 'approval' },
+				],
+				default: 'notification',
+			},
+			{
+				displayName: 'Operation',
+				name: 'operation',
+				type: 'options',
+				noDataExpression: true,
+				displayOptions: { show: { resource: ['notification'] } },
+				options: [
+					{
+						name: 'Send',
+						value: 'send',
+						action: 'Send a push notification',
+						description: 'Send a push notification to the phones connected to this system',
+						routing: { request: { method: 'POST', url: '/v1/notifications' } },
+					},
+					{
+						name: 'Get',
+						value: 'get',
+						action: 'Get notification status',
+						routing: { request: { method: 'GET', url: '=/v1/notifications/{{$parameter["notificationId"]}}' } },
+					},
+				],
+				default: 'send',
+			},
+			{
+				displayName: 'Operation',
+				name: 'operation',
+				type: 'options',
+				noDataExpression: true,
+				displayOptions: { show: { resource: ['approval'] } },
+				options: [
+					{
+						name: 'Request',
+						value: 'request',
+						action: 'Request an approval',
+						description: 'Ask a person to approve or reject on their iPhone with Face ID',
+						routing: { request: { method: 'POST', url: '/v1/approvals' } },
+					},
+					{
+						name: 'Get',
+						value: 'get',
+						action: 'Get an approval decision',
+						description: 'Read the status and decision of an approval request',
+						routing: { request: { method: 'GET', url: '=/v1/approvals/{{$parameter["approvalId"]}}' } },
+					},
+				],
+				default: 'request',
+			},
+			// Send / Request
+			{
+				displayName: 'Title',
+				name: 'title',
+				type: 'string',
+				required: true,
+				default: '',
+				placeholder: 'New order #1043',
+				displayOptions: { show: { operation: ['send', 'request'] } },
+				routing: { send: { type: 'body', property: 'title' } },
+			},
+			{
+				displayName: 'Body',
+				name: 'body',
+				type: 'string',
+				typeOptions: { rows: 2 },
+				default: '',
+				displayOptions: { show: { operation: ['send', 'request'] } },
+				routing: { send: { type: 'body', property: 'body' } },
+			},
+			{
+				displayName: 'Approve Button Label',
+				name: 'approveLabel',
+				type: 'string',
+				default: 'Approve',
+				displayOptions: { show: { operation: ['request'] } },
+			},
+			{
+				displayName: 'Reject Button Label',
+				name: 'rejectLabel',
+				type: 'string',
+				default: 'Reject',
+				displayOptions: { show: { operation: ['request'] } },
+				routing: {
+					send: {
+						type: 'body',
+						property: 'actions',
+						value:
+							'={{ [{ "id": "approve", "label": $parameter["approveLabel"] || "Approve" }, { "id": "reject", "label": $value || "Reject", "destructive": true }] }}',
+					},
+				},
+			},
+			{
+				displayName: 'Additional Fields',
+				name: 'additionalFields',
+				type: 'collection',
+				placeholder: 'Add Field',
+				default: {},
+				displayOptions: { show: { operation: ['send', 'request'] } },
+				options: [
+					{
+						displayName: 'User ID',
+						name: 'userId',
+						type: 'string',
+						default: '',
+						description: 'Send only to this user. Leave empty to reach everyone connected to the system.',
+						routing: { send: { type: 'body', property: 'userId' } },
+					},
+					{
+						displayName: 'Link',
+						name: 'deepLink',
+						type: 'string',
+						default: '',
+						placeholder: 'https://your-n8n.example.com/workflow/1',
+						description: 'Full https URL opened when the notification is tapped',
+						routing: { send: { type: 'body', property: 'deepLink' } },
+					},
+					{
+						displayName: 'Priority',
+						name: 'priority',
+						type: 'options',
+						options: [
+							{ name: 'Normal', value: 'normal' },
+							{ name: 'High', value: 'high' },
+						],
+						default: 'normal',
+						routing: { send: { type: 'body', property: 'priority' } },
+					},
+					{
+						displayName: 'Deduplication Key',
+						name: 'dedupeKey',
+						type: 'string',
+						default: '',
+						description: 'The same key within 24 hours is sent only once',
+						routing: { send: { type: 'body', property: 'dedupeKey' } },
+					},
+				],
+			},
+			// Get
+			{
+				displayName: 'Notification ID',
+				name: 'notificationId',
+				type: 'string',
+				required: true,
+				default: '',
+				displayOptions: { show: { resource: ['notification'], operation: ['get'] } },
+			},
+			{
+				displayName: 'Approval ID',
+				name: 'approvalId',
+				type: 'string',
+				required: true,
+				default: '',
+				description: 'The ID returned by "Request an approval"',
+				displayOptions: { show: { resource: ['approval'], operation: ['get'] } },
+			},
+		],
+	};
+}

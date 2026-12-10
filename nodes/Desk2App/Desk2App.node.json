@@ -1,0 +1,2 @@
+{ "node": "n8n-nodes-desk2app.desk2App", "nodeVersion": "1.0", "codexVersion": "1.0", "categories": ["Communication"],
+  "resources": { "credentialDocumentation": [{ "url": "https://desk2app.com/integrations/n8n" }], "primaryDocumentation": [{ "url": "https://desk2app.com/integrations/n8n" }] } }
