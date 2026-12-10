@@ -1,4 +1,4 @@
-import type { INodeType, INodeTypeDescription } from 'n8n-workflow';
+import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
 
 export class Desk2App implements INodeType {
 	description: INodeTypeDescription = {
@@ -10,8 +10,8 @@ export class Desk2App implements INodeType {
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Send push notifications to your iPhone and ask for Face ID approvals',
 		defaults: { name: 'desk2app' },
-		inputs: ['main'],
-		outputs: ['main'],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		usableAsTool: true,
 		credentials: [{ name: 'desk2AppApi', required: true }],
 		requestDefaults: {

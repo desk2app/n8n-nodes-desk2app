@@ -1,9 +1,11 @@
-import type { IAuthenticateGeneric, ICredentialTestRequest, ICredentialType, INodeProperties } from 'n8n-workflow';
+import type { IAuthenticateGeneric, ICredentialTestRequest, ICredentialType, Icon, INodeProperties } from 'n8n-workflow';
 
 export class Desk2AppApi implements ICredentialType {
 	name = 'desk2AppApi';
 
-	displayName = 'desk2app API';
+	displayName = 'Desk2app API';
+
+	icon: Icon = 'file:desk2app.svg';
 
 	documentationUrl = 'https://desk2app.com/integrations/n8n';
 
