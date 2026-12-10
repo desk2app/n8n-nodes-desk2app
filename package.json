@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-desk2app",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n node for desk2app: push notifications to your iPhone and Face ID approvals from any workflow.",
   "keywords": ["n8n-community-node-package", "desk2app", "push notifications", "iphone", "approval", "face id", "human in the loop"],
   "license": "MIT",
