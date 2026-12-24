@@ -11,7 +11,7 @@ In n8n: **Settings → Community nodes → Install** and enter `n8n-nodes-desk2a
 ## Credentials
 
 1. Install [desk2app](https://apps.apple.com/app/desk2app/id6843775882) on your iPhone.
-2. In the [desk2app dashboard](https://desk2app.digeo.nl/dashboard): **Add a system without a website** → **Create server key** → **Show pairing code**, and scan it with the app.
+2. In the [desk2app dashboard](https://desk2app.com/dashboard): **Add a system without a website** → **Create server key** → **Show pairing code**, and scan it with the app.
 3. In n8n, create a **desk2app API** credential with that key.
 
 ## Operations
@@ -28,6 +28,12 @@ In n8n: **Settings → Community nodes → Install** and enter `n8n-nodes-desk2a
 **Approval: Request** → **Wait** (30 s) → **Approval: Get** (`Approval ID` = `{{ $('desk2app').item.json.id }}`) → **IF** `status` is `pending`, loop back to Wait; otherwise continue when `decision` equals `approve`.
 
 The node can also be used as a tool by n8n AI Agents (`usableAsTool`), so an agent can ask you for approval before it acts.
+
+## Questions people ask
+
+- [Approve an n8n workflow from your phone](https://desk2app.com/answers/n8n-approval-on-phone)
+- [iPhone push from Zapier or Make](https://desk2app.com/answers/zapier-make-push-notification-iphone)
+- [Stop an AI agent from sending email without approval](https://desk2app.com/answers/stop-ai-agent-sending-emails-without-approval)
 
 ## Links
 
