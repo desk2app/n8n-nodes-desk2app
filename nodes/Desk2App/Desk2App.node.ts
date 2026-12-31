@@ -8,7 +8,7 @@ export class Desk2App implements INodeType {
 		group: ['output'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Send push notifications to your iPhone and ask for Face ID approvals',
+		description: 'Send push notifications to your phone (iPhone or Android) and ask for Face ID approvals',
 		defaults: { name: 'desk2app' },
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
@@ -64,7 +64,7 @@ export class Desk2App implements INodeType {
 						name: 'Request',
 						value: 'request',
 						action: 'Request an approval',
-						description: 'Ask a person to approve or reject on their iPhone with Face ID',
+						description: 'Ask a person to approve or reject on their phone with Face ID or fingerprint',
 						routing: { request: { method: 'POST', url: '/v1/approvals' } },
 					},
 					{

@@ -1,6 +1,6 @@
 # n8n-nodes-desk2app
 
-[n8n](https://n8n.io) community node for [desk2app](https://desk2app.com): send **push notifications to your iPhone** from any workflow, and pause a workflow until someone **approves with Face ID**.
+[n8n](https://n8n.io) community node for [desk2app](https://desk2app.com): send **push notifications to your phone (iPhone or Android)** from any workflow, and pause a workflow until someone **approves with Face ID**.
 
 ![desk2app](https://desk2app.com/app/icon-180.png)
 
@@ -10,7 +10,7 @@ In n8n: **Settings → Community nodes → Install** and enter `n8n-nodes-desk2a
 
 ## Credentials
 
-1. Install [desk2app](https://apps.apple.com/app/desk2app/id6843775882) on your iPhone.
+1. Install desk2app on your phone ([iPhone](https://apps.apple.com/app/desk2app/id6843775882) or [Android](https://play.google.com/store/apps/details?id=com.desk2app.app)).
 2. In the [desk2app dashboard](https://desk2app.com/dashboard): **Add a system without a website** → **Create server key** → **Show pairing code**, and scan it with the app.
 3. In n8n, create a **desk2app API** credential with that key.
 
@@ -20,7 +20,7 @@ In n8n: **Settings → Community nodes → Install** and enter `n8n-nodes-desk2a
 |---|---|---|
 | Notification | Send | Push notification to everyone connected to the system (or one `User ID`). Optional link, priority, deduplication key. |
 | Notification | Get | Delivery status of a notification. |
-| Approval | Request | Ask for approval on the iPhone with Face ID (custom button labels). |
+| Approval | Request | Ask for approval on the phone with Face ID or fingerprint (custom button labels). |
 | Approval | Get | Read `status` (`pending`, `decided`, `expired`) and `decision` (`approve` or `reject`). |
 
 ### Wait for an approval
