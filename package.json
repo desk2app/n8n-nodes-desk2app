@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-desk2app",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "n8n node for desk2app: push notifications to your phone (iPhone or Android) and Face ID approvals from any workflow.",
   "keywords": [
     "n8n-community-node-package",
